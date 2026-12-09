@@ -122,9 +122,7 @@ Item {
             usedBytes: full.applet.used
             totalBytes: full.applet.total
             pct: full.applet.percent
-            detail: i18n("%1 used · %2 available",
-                         full.applet.formatBytes(full.applet.used),
-                         full.applet.formatBytes(full.applet.available))
+            detail: i18n("%1 available", full.applet.formatBytes(full.applet.available))
         }
 
         TotalRow {
@@ -135,9 +133,6 @@ Item {
             usedBytes: full.applet.swapUsed
             totalBytes: full.applet.swapTotal
             pct: full.applet.swapPercent
-            detail: i18n("%1 used of %2",
-                         full.applet.formatBytes(full.applet.swapUsed),
-                         full.applet.formatBytes(full.applet.swapTotal))
         }
 
         // --- top apps ------------------------------------------------------
@@ -175,8 +170,10 @@ Item {
                 spacing: Kirigami.Units.smallSpacing * 2
 
                 Kirigami.Icon {
-                    source: appRow.modelData.icon || "application-x-executable"
-                    fallback: "application-x-executable"
+                    // Breeze's application-x-executable is a "!" that reads as
+                    // an error; a plain gear says "some program".
+                    source: appRow.modelData.icon || "system-run"
+                    fallback: "system-run"
                     Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
                     Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
                 }

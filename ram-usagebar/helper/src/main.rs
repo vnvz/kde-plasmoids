@@ -209,6 +209,17 @@ fn resolve(app_id: &str, idx: &Index) -> Option<AppInfo> {
     None
 }
 
+/// The app whose unit a process merely lives in, matched on the id's leading
+/// segments: 'ghostty-surface-transient' -> 'ghostty'. Used for programs
+/// started from a terminal, which keep their own name but borrow its icon.
+fn launcher(app_id: &str, idx: &Index) -> Option<AppInfo> {
+    let parts: Vec<&str> = app_id.split('-').collect();
+    (1..parts.len()).rev().find_map(|n| {
+        let cand = parts[..n].join("-").to_lowercase();
+        idx.by_id.get(&cand).or_else(|| idx.by_alias.get(&cand)).cloned()
+    })
+}
+
 /// Session daemons with no launcher entry of their own.
 fn known(comm: &str) -> Option<AppInfo> {
     let (name, icon) = match comm {
@@ -253,8 +264,10 @@ fn top_apps(limit: usize) -> Vec<Group> {
         if bytes == 0 {
             continue;
         }
-        let info = app_id_from_cgroup(&pid)
-            .and_then(|id| resolve(&id, &idx))
+        let app_id = app_id_from_cgroup(&pid);
+        let info = app_id
+            .as_deref()
+            .and_then(|id| resolve(id, &idx))
             .or_else(|| {
                 let lc = comm.to_lowercase();
                 idx.by_alias.get(&lc).or_else(|| idx.by_id.get(&lc)).cloned()
@@ -262,7 +275,14 @@ fn top_apps(limit: usize) -> Vec<Group> {
             .or_else(|| known(&comm));
         let (key, name, icon) = match info {
             Some(a) => (format!("app:{}", a.name), a.name, a.icon),
-            None => (format!("proc:{comm}"), comm, String::new()),
+            None => {
+                let icon = app_id
+                    .as_deref()
+                    .and_then(|id| launcher(id, &idx))
+                    .map(|a| a.icon)
+                    .unwrap_or_default();
+                (format!("proc:{comm}"), comm, icon)
+            }
         };
         let g = groups.entry(key).or_insert(Group { name, icon, bytes: 0, processes: 0 });
         g.bytes += bytes;
@@ -320,6 +340,17 @@ mod tests {
     fn unescapes_systemd_names() {
         assert_eq!(unescape(r"app-brave\x2dorigin@abc.service"), "app-brave-origin@abc.service");
         assert_eq!(unescape(r"trailing\x2"), r"trailing\x2");
+    }
+
+    #[test]
+    fn launcher_matches_leading_segments() {
+        let info = AppInfo { name: "Ghostty".into(), icon: "com.mitchellh.ghostty".into() };
+        let idx = Index {
+            by_id: HashMap::new(),
+            by_alias: HashMap::from([("ghostty".to_string(), info)]),
+        };
+        assert_eq!(launcher("ghostty-surface-transient", &idx).unwrap().name, "Ghostty");
+        assert!(launcher("unknown-thing", &idx).is_none());
     }
 
     #[test]
