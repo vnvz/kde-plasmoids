@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.mei.peekdesktop",
+        "Name": "Peek Desktop Sliver",
+        "Description": "Thin Windows 11-style show-desktop strip for the panel corner",
+        "Icon": "user-desktop-symbolic",
+        "Category": "Windows and Tasks",
+        "License": "MIT",
+        "Version": "0.1.0",
+        "Authors": [{ "Name": "hkk" }],
+        "EnabledByDefault": true,
+        "FormFactors": ["panel"]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
