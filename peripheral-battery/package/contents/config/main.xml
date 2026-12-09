@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="interval" type="Int">
+      <default>60</default>
+      <min>10</min>
+      <max>600</max>
+    </entry>
+    <entry name="barWidth" type="Int">
+      <default>6</default>
+      <min>0</min>
+      <max>20</max>
+    </entry>
+    <!-- last good reading, so a restart shows it (dimmed) until the mouse answers -->
+    <entry name="lastPercent" type="Int">
+      <default>-1</default>
+    </entry>
+  </group>
+</kcfg>

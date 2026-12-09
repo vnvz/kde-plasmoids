@@ -1,7 +1,7 @@
 # Rust helpers of every plasmoid build in one workspace, sharing target/.
 [workspace]
 resolver = "2"
-members = ["ram-usagebar/helper"]
+members = ["ram-usagebar/helper", "peripheral-battery/helper"]
 
 [profile.release]
 opt-level = 3

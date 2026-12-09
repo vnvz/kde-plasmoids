@@ -1,0 +1,8 @@
+[package]
+name = "peripheral-battery-helper"
+version = "0.1.0"
+edition = "2021"
+description = "Mouse battery (Compx/Nordic 52840 receivers) and 8BitDo link state, as JSON, for the Peripheral Battery plasmoid"
+license = "MIT"
+
+[dependencies]

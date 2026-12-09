@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.mei.peripheral-battery",
+        "Name": "Peripheral Battery",
+        "Description": "Battery of the Metapanda M1 mouse (Compx/Nordic 52840 protocol) and 8BitDo Ultimate 2 link state, styled like RAM Usage Bar",
+        "Icon": "input-mouse",
+        "Category": "System Information",
+        "License": "MIT",
+        "Version": "0.1.0",
+        "Authors": [{ "Name": "hkk" }],
+        "EnabledByDefault": true,
+        "FormFactors": ["panel", "desktop"]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

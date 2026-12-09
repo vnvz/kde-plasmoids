@@ -3,5 +3,9 @@
 version = 4
 
 [[package]]
+name = "peripheral-battery-helper"
+version = "0.1.0"
+
+[[package]]
 name = "ram-usagebar-helper"
 version = "0.1.0"

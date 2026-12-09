@@ -8,13 +8,15 @@ repo root.
 | Plasmoid | What it does |
 |---|---|
 | [`ram-usagebar`](ram-usagebar/) | RAM % and a thin bar in the panel; the popup shows RAM/swap totals and the heaviest apps with their icons |
+| [`peripheral-battery`](peripheral-battery/) | Wireless mouse battery % (Compx/Nordic 52840 receivers) and 8BitDo controller link state |
+| [`peek-desktop`](peek-desktop/) | Thin Windows 11-style show-desktop strip for the panel corner |
 
 ## Install
 
-Requirements: Plasma 6 (`kpackagetool6`) and a Rust toolchain (`cargo`).
+Requirements: Plasma 6 (`kpackagetool6`) and a Rust toolchain (`cargo`) for the plasmoids with a helper.
 
 ```sh
-./ram-usagebar/install.sh
+./ram-usagebar/install.sh        # or peripheral-battery/, peek-desktop/
 systemctl --user restart plasma-plasmashell.service
 ```
 
@@ -26,7 +28,7 @@ from *Add Widgets…*.
 ```
 Cargo.toml            Rust workspace for every helper
 <plasmoid>/
-  package/            metadata.json + contents/{ui,config}; bin/ is filled by install.sh
+  package/            metadata.json + contents/{ui,config,icons}; bin/ is filled by install.sh
   helper/             Rust helper crate, if the plasmoid needs one
   install.sh          build helper, bundle it, install/upgrade the package
 ```

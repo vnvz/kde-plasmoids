@@ -1,0 +1,3 @@
+# METAPHYUNI Metapanda M1 2.4G receiver (Compx 3554:f5a2): let the logged-in
+# user read its hidraw nodes (battery reverse-engineering / plasmoid).
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3554", ATTRS{idProduct}=="f5a2", TAG+="uaccess"
