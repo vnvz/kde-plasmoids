@@ -40,9 +40,13 @@ MouseArea {
         columnSpacing: Kirigami.Units.smallSpacing
         rowSpacing: Kirigami.Units.smallSpacing
 
-        PlasmaComponents.Label {
-            text: "RAM"
-            textFormat: Text.PlainText
+        // Memory-stick glyph instead of the word "RAM": narrower, same dimmed tone.
+        Kirigami.Icon {
+            source: Qt.resolvedUrl("../icons/ram.svg")
+            isMask: true
+            color: Kirigami.Theme.textColor
+            implicitWidth: Kirigami.Units.iconSizes.small
+            implicitHeight: Kirigami.Units.iconSizes.small
             opacity: 0.7
         }
 
@@ -53,6 +57,7 @@ MouseArea {
         }
 
         UsageBar {
+            visible: Plasmoid.configuration.barWidth > 0   // 0 = minimal: no bar
             pct: compact.applet.percent
             fillColor: compact.applet.severityColor(compact.applet.percent)
             implicitWidth: Kirigami.Units.gridUnit * Plasmoid.configuration.barWidth / 4

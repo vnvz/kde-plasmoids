@@ -16,7 +16,7 @@
     </entry>
     <entry name="barWidth" type="Int">
       <default>8</default>
-      <min>4</min>
+      <min>0</min>
       <max>20</max>
     </entry>
   </group>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- memory stick: board with three chip windows, gold fingers below, centre key notch -->
+  <path fill="#000" fill-rule="evenodd" d="M2 3.5h12a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1zM3 5.5v3.5h2.5V5.5zm3.75 0v3.5h2.5V5.5zm3.75 0v3.5H13V5.5z"/>
+  <path fill="#000" d="M2.5 12h1v1.5h-1zm2 0h1v1.5h-1zm2 0h1v1.5h-1zm3 0h1v1.5h-1zm2 0h1v1.5h-1z"/>
+</svg>
