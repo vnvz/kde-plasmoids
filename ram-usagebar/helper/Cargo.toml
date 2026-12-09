@@ -1,0 +1,9 @@
+[package]
+name = "ram-usagebar-helper"
+version = "0.1.0"
+edition = "2021"
+description = "Top applications by memory, as JSON, for the RAM Usage Bar plasmoid"
+license = "MIT"
+
+[dependencies]
+

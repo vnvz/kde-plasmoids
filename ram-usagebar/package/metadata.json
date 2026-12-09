@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.mei.ram-usagebar",
+        "Name": "RAM Usage Bar",
+        "Description": "RAM usage in the panel, styled after AI Usage Bar, with the heaviest apps in the popup",
+        "Icon": "memory",
+        "Category": "System Information",
+        "License": "MIT",
+        "Version": "0.1.0",
+        "Authors": [{ "Name": "hkk" }],
+        "EnabledByDefault": true,
+        "FormFactors": ["desktop"]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

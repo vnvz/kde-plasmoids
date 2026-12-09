@@ -1,0 +1,4 @@
+/target/
+# Helper binaries are built and copied in by each plasmoid's install.sh.
+*/package/contents/bin/
+__pycache__/
